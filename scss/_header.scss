@@ -1,0 +1,85 @@
+@use 'variables';
+.main-nav {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 10px;
+
+    &__logo {
+       width: 70px;
+       height: 70px;
+    }
+    &__items{
+        display: flex;  
+        li{ 
+            padding: 1rem 1.5rem;
+                a{ 
+                    text-decoration: none;
+                    color:#fff;
+                    text-transform: uppercase;
+                    border-bottom: 3px solid transparent;
+                    padding-bottom: .5rem;
+                    transition: border-color .5s;
+
+                    &:hover{
+                        border-color: variables.$medium-color;
+                    }
+                    &.active{
+                        border-color: variables.$primary-color;
+                    }
+                }
+            }
+        }
+    }
+#header {
+    &__home {
+        background: variables.$bg-image no-repeat center right/cover;
+        height: 100vh;
+        color: #fff;
+
+        position: relative; // ÖNEMLİ
+
+        .container {
+            height: 100%; // İçerik yüksekliği header'ı doldursun
+            position: relative;
+        }
+
+        .main-nav {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 0; // Eskisi gibi kalsın
+            z-index: 10;
+        }
+
+        .header-content {
+            height: 100%;
+            display: flex;              
+            justify-content: center;    
+            align-items: center;        
+            flex-direction: column;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .typewrite {
+            display: block;
+        }
+
+        .typewrite > .wrap {
+            border-right: 2px solid #fff;
+            padding-right: 5px;
+        }
+    }
+    &__inner {
+        background: variables.$bg-image no-repeat 40% 20% /cover;
+        height: 5.5rem;
+        border-bottom: 3px solid variables.$primary-color;
+    }
+}
+    
+
